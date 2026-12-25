@@ -49,3 +49,34 @@ vulnerability.update({
 })
 
 print("Updated Vulnerability:", vulnerability)
+
+# Remove a specific dictionary entry 
+del vulnerability["assigned_to"]
+
+print("Updated Vulnerability:", vulnerability)
+
+# Remove a dictonary entry and capture its value 
+
+removed_port = vulnerability.pop("port")
+
+print ("Removed Port:", removed_port)
+print("Updated Vulnerability:", vulnerability)
+
+# Safely remove a missiong dictionary entry using
+removed_os = vulnerability.pop("os", "Not Reported")
+
+print("Removed Operating System:", removed_os)
+
+# Create a temorary dictionary 
+temporary_finding = {
+    "cve_id": "CVE-2021-44228",
+    "status": "Open",
+}
+
+# Remove all entries from the temporary dictionary
+temporary_finding.clear()
+
+print("Temporary Finding:", temporary_finding)
+
+# Display the remaining number of vulnerability attributes
+print("Vulnerability Attributes:", len(vulnerability))
